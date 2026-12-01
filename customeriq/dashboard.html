@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CustomerIQ | Churn &amp; segmentation</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #18271f; --muted: #4e6357; --line: #dce6de; --paper: #fff;
+  --wash: #f2f6f2; --accent: #126249; --dark: #15382c;
+  font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wash); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .24em; }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+header { background: var(--paper); border-bottom: 1px solid var(--line); }
+nav, main, footer { max-width: 1320px; margin: auto; padding-inline: clamp(16px, 4vw, 52px); }
+nav { min-height: 67px; display: flex; align-items: center; gap: 25px; flex-wrap: wrap; padding-block: 12px; }
+.brand { color: var(--dark); font-size: 21px; font-weight: 760; letter-spacing: -.04em; margin-right: auto; }
+nav a { text-decoration: none; color: var(--muted); font-weight: 590; }
+main { padding-block: 34px 10px; }
+.hero { border-radius: 18px; background: var(--dark); color: white; padding: clamp(24px, 4vw, 48px); }
+.hero p { margin-bottom: 0; color: #d6e6de; }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: clamp(32px, 4.4vw, 54px); letter-spacing: -.052em; line-height: 1.1; margin-bottom: 12px; }
+h2 { font-size: 25px; line-height: 1.2; letter-spacing: -.035em; margin-bottom: 6px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0 24px; }
+.kpi, section.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.kpi { padding: 16px 20px; margin: 0; }
+.kpi dt, .caption, footer, .range { color: var(--muted); }
+.kpi dd { font-size: 28px; font-weight: 730; letter-spacing: -.04em; margin: 0; }
+.kpi span { display: block; font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: normal; }
+.panel { margin-bottom: 22px; overflow: hidden; scroll-margin-top: 16px; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 22px; }
+.panel-head p { margin: 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th, td { padding: 11px 16px; text-align: left; border-top: 1px solid var(--line); }
+th:first-child, td:first-child { padding-left: 22px; }
+th:last-child, td:last-child { padding-right: 22px; }
+thead th { font-size: 13px; color: var(--muted); background: #f7faf7; }
+tbody th { font-weight: 620; }
+.ap { display: flex; align-items: center; gap: 9px; }
+.ap > span:first-child { min-width: 40px; }
+.track { display: block; width: clamp(35px, 7vw, 105px); height: 6px; border-radius: 6px; background: #eef2ee; }
+.track > span { display: block; height: 100%; border-radius: inherit; width: var(--width); background: #168164; }
+.track .recency_baseline { background: #84988b; }
+.segment { display: inline-block; background: #e6f4ed; color: #15533f; padding: 3px 10px; border-radius: 5px; }
+.toolbar, .pager { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.pager { padding: 14px 22px; border-top: 1px solid var(--line); }
+.range { margin-right: auto; }
+button, select { font: inherit; border: 1px solid #b9cbbf; border-radius: 6px; padding: 6px 11px; background: white; color: var(--ink); }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+footer { padding-block: 0 25px; }
+footer a + a { margin-left: 16px; }
+@media (max-width: 680px) {
+  nav { gap: 12px; }
+  .kpis { gap: 8px; }
+  .kpi { padding: 10px; }
+  .kpi dd { font-size: 21px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Dashboard">
+    <div class="brand">CustomerIQ</div>
+    <a href="#evaluation">Evaluation</a>
+    <a href="#segments">Segments</a>
+    <a href="#queue">Outreach</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <h1>Churn &amp; segmentation</h1>
+    <p>Synthetic retail customers · 60-day inactivity risk</p>
+  </div>
+  <div class="kpis">
+    <dl class="kpi"><dt>March holdout</dt><dd>$holdout_n<span>$holdout_k customers churned</span></dd></dl>
+    <dl class="kpi"><dt>Mean segment ARI</dt><dd>$ari<span>10 seed pairs</span></dd></dl>
+    <dl class="kpi"><dt>June contact budget</dt><dd>$budget<span>$percent% of $population, rounded up</span></dd></dl>
+  </div>
+
+  <section class="panel" id="evaluation">
+    <div class="panel-head">
+      <div><h2>Holdout evaluation</h2><p class="caption">$holdout_date · Returning customers appeared in training</p></div>
+      <a href="holdout_scores.csv" download>Download holdout scores</a>
+    </div>
+    <div class="table-wrap" tabindex="0" aria-label="Holdout evaluation table">
+      <table><thead><tr><th scope="col">Cohort</th><th scope="col">Model</th><th scope="col">Customers</th>
+      <th scope="col">Churners</th><th scope="col">Average precision</th><th scope="col">Lift at $percent%</th>
+      <th scope="col">Churners / contacts</th></tr></thead><tbody>$cohorts</tbody></table>
+    </div>
+  </section>
+
+  <section class="panel" id="segments">
+    <div class="panel-head">
+      <div><h2>Segment profiles</h2><p class="caption">December training snapshot · Medians in original units</p></div>
+      <a href="segment_profiles.csv" download>Download profiles</a>
+    </div>
+    <div class="table-wrap" tabindex="0" aria-label="Segment profiles table">
+      <table><thead><tr><th scope="col">Segment</th><th scope="col">Train customers</th>
+      <th scope="col">Recency</th><th scope="col">Orders, 90d</th><th scope="col">Spend, 90d</th>
+      <th scope="col">Never purchased</th><th scope="col">March churners / customers</th></tr></thead>
+      <tbody>$profiles</tbody></table>
+    </div>
+  </section>
+
+  <section class="panel" id="queue">
+    <div class="panel-head">
+      <div><h2>Outreach queue</h2><p class="caption">$outreach_date · Top $budget of $population eligible customers · Behavioral logistic · Outcomes pending</p></div>
+      <div class="toolbar">
+        <label for="segment-filter">Segment</label>
+        <select id="segment-filter"><option value="">All segments</option>$options</select>
+        <a href="outreach_ranking.csv" download>Download full ranking</a>
+      </div>
+    </div>
+    <div class="table-wrap" tabindex="0" aria-label="Budget-selected outreach customers">
+      <table><thead><tr><th scope="col">Rank</th><th scope="col">Customer</th><th scope="col">Segment</th>
+      <th scope="col">Risk score</th><th scope="col">Recency</th><th scope="col">Orders, 90d</th>
+      <th scope="col">Spend, 90d</th></tr></thead><tbody id="contacts">$contacts</tbody></table>
+    </div>
+    <div class="pager">
+      <span id="range" class="range" aria-live="polite"></span>
+      <button type="button" id="previous">Previous</button>
+      <button type="button" id="next">Next</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="manifest.json" download>Run manifest</a>
+  <a href="dataset.json" download>Dataset provenance</a>
+</footer>
+<script>
+  const rows = Array.from(document.querySelectorAll("#contacts tr"));
+  const filter = document.querySelector("#segment-filter");
+  const range = document.querySelector("#range");
+  const previous = document.querySelector("#previous");
+  const next = document.querySelector("#next");
+  const pageSize = 10;
+  let page = 0;
+  function render() {
+    const matching = rows.filter(row => !filter.value || row.dataset.segment === filter.value);
+    const start = page * pageSize;
+    const visible = new Set(matching.slice(start, start + pageSize));
+    rows.forEach(row => { row.hidden = !visible.has(row); });
+    range.textContent = matching.length
+      ? (start + 1) + "–" + Math.min(start + pageSize, matching.length) + " of " + matching.length + " selected"
+      : "No selected customers in this segment";
+    previous.disabled = page === 0;
+    next.disabled = start + pageSize >= matching.length;
+  }
+  filter.addEventListener("change", () => { page = 0; render(); });
+  previous.addEventListener("click", () => { page -= 1; render(); });
+  next.addEventListener("click", () => { page += 1; render(); });
+  render();
+</script>
+</body>
+</html>

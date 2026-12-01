@@ -1,0 +1,36 @@
+{
+  "run_id": "db59c2c48ac63e50d7f8778df8492749b6d54ec3fc0a9da2360fda7df4f4f9d2",
+  "holdout_scores_sha256": "c8b7e63c86e3e5455d66da46094bae0489e229f3c7bbf73c2c6f484a4165bad8",
+  "contact_budget_per_model": 383,
+  "overlap": 224,
+  "exclusive_to_each_model": {
+    "recency_baseline": [
+      {
+        "cohort": "returning",
+        "segment": "Segment 4",
+        "churn": 0,
+        "count": 1
+      },
+      {
+        "cohort": "returning",
+        "segment": "Segment 4",
+        "churn": 1,
+        "count": 158
+      }
+    ],
+    "behavioral_logistic": [
+      {
+        "cohort": "returning",
+        "segment": "Segment 4",
+        "churn": 0,
+        "count": 4
+      },
+      {
+        "cohort": "returning",
+        "segment": "Segment 4",
+        "churn": 1,
+        "count": 155
+      }
+    ]
+  }
+}

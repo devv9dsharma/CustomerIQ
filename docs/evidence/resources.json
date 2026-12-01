@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-01",
+  "environment": {
+    "macos": "26.4.1",
+    "build": "25E253",
+    "architecture": "arm64",
+    "python": "3.11.15"
+  },
+  "single_worker": true,
+  "measurement": "One invocation per workload in fresh output directories from the clean copy, after environment installation. Wall time and maximum RSS as reported by macOS /usr/bin/time -l. Output size is the sum of the nine files in the run directory. Installation, browser, test suite and wheel cache are outside this timed workload.",
+  "design_budgets": {
+    "working_memory_bytes": 2000000000,
+    "artifact_bytes": 1000000000
+  },
+  "runs": [
+    {
+      "command": "/usr/bin/time -l make reproduce OUTPUT=runs/benchmark-default",
+      "run_id": "db59c2c48ac63e50d7f8778df8492749b6d54ec3fc0a9da2360fda7df4f4f9d2",
+      "source_sha256": "951d500f81dee02cd35111a261ee82059e0a9c6857750b5b3c1d40716f8d3b9d",
+      "input_customers": 5000,
+      "input_transactions": 35563,
+      "elapsed_seconds": 1.87,
+      "user_cpu_seconds": 1.24,
+      "system_cpu_seconds": 0.2,
+      "max_rss_bytes": 189546496,
+      "artifact_bytes": 2913866
+    },
+    {
+      "command": "/usr/bin/time -l make reproduce CUSTOMERS=12000 OUTPUT=runs/workload-12000",
+      "run_id": "50e018047ef87d775f476c980c6d25c49944cbdd3666955b5d13b0e511a0c68c",
+      "source_sha256": "951d500f81dee02cd35111a261ee82059e0a9c6857750b5b3c1d40716f8d3b9d",
+      "input_customers": 12000,
+      "input_transactions": 83779,
+      "elapsed_seconds": 1.87,
+      "user_cpu_seconds": 1.7,
+      "system_cpu_seconds": 0.16,
+      "max_rss_bytes": 212877312,
+      "artifact_bytes": 6974211
+    }
+  ]
+}

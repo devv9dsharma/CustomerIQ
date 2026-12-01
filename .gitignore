@@ -1,0 +1,11 @@
+.venv/
+runs/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+/.private/
+/AGENTS.md
+/CHECKPOINT.md
+/IMPLEMENT.md

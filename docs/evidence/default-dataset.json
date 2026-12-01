@@ -1,0 +1,60 @@
+{
+  "origin": "Synthetic only; no external data or personal identifiers.",
+  "seed": 42,
+  "generator": {
+    "acquisition": "Uniform whole seconds from start inclusive to observation end exclusive.",
+    "latent_group_weights": [
+      0.25,
+      0.35,
+      0.25,
+      0.15
+    ],
+    "mean_interval_days_by_group": [
+      12,
+      30,
+      58,
+      95
+    ],
+    "customer_interval_log_sigma": 0.4,
+    "first_order_interval_multiplier": 0.65,
+    "mean_exit_days_by_group": [
+      570,
+      450,
+      380,
+      260
+    ],
+    "median_order_usd_by_group": [
+      38,
+      74,
+      45,
+      133
+    ],
+    "order_value_log_sigma": 0.55,
+    "never_activates_probability": 0.12,
+    "notes": "Purchase gaps and exit times are exponential; positive order values are rounded to cents."
+  },
+  "time_bounds_utc": {
+    "start_inclusive": "2024-02-01T00:00:00+00:00",
+    "observation_end_inclusive": "2025-06-30T00:00:00+00:00"
+  },
+  "inputs": {
+    "customers.csv": {
+      "rows": 5000,
+      "sha256": "d77725c2e4646c6046861c158530627949ff9396755f0756b4f9a047f0cfca23",
+      "schema": {
+        "customer_id": "positive integer primary key",
+        "acquired_at": "UTC timestamp"
+      }
+    },
+    "transactions.csv": {
+      "rows": 35563,
+      "sha256": "159f787d51ae56059bad7e1e4a2df18552ccf23183b2c3a36eb74a9201ba77fb",
+      "schema": {
+        "transaction_id": "positive integer primary key",
+        "customer_id": "customer foreign key",
+        "purchased_at": "UTC timestamp",
+        "amount_cents": "positive integer USD cents"
+      }
+    }
+  }
+}

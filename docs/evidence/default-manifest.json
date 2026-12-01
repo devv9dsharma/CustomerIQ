@@ -1,0 +1,264 @@
+{
+  "run_id": "db59c2c48ac63e50d7f8778df8492749b6d54ec3fc0a9da2360fda7df4f4f9d2",
+  "source_sha256": "951d500f81dee02cd35111a261ee82059e0a9c6857750b5b3c1d40716f8d3b9d",
+  "command": "python -m customeriq --customers 5000 --seed 42 --budget-percent 10 --output '<output-dir>'",
+  "configuration": {
+    "customers": 5000,
+    "seed": 42,
+    "budget_percent": 10,
+    "cluster_count": 4,
+    "cluster_seeds": [
+      11,
+      23,
+      37,
+      51,
+      71
+    ],
+    "kmeans_restarts": 10,
+    "training_snapshots": [
+      "2024-06-01T00:00:00+00:00",
+      "2024-09-01T00:00:00+00:00",
+      "2024-12-01T00:00:00+00:00"
+    ],
+    "holdout_snapshot": "2025-03-01T00:00:00+00:00",
+    "outreach_snapshot": "2025-06-01T00:00:00+00:00",
+    "observation_end": "2025-06-30T00:00:00+00:00",
+    "label_horizon_days": 60,
+    "rfm_lookback_days": 90,
+    "compute_threads": 1
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "macOS-26.4.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "dependencies": {
+      "cloudpickle": "3.1.3",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "narwhals": "2.30.0",
+      "numpy": "2.4.6",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pluggy": "1.7.0",
+      "Pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.8.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "source_files": {
+    "Makefile": "34092fe914a8a6e5049d771e4dce86a7e187c6555999299320534aff46456166",
+    "customeriq/__init__.py": "b5c07a5a23ca802d5532699d05510a20e07db92dac1764543fb12a6b7f693569",
+    "customeriq/__main__.py": "b59a80ba04124a8e9d7b355471bd3c91e0b4b3308d155543fb603ab3424e3049",
+    "customeriq/acceptance.py": "da8d98feeb14cee6948eb387014065357258f04c59685e0bcecc589896ff8912",
+    "customeriq/dashboard.html": "26f47c735720931e4a5ab94ffd9d35e18bc682a5fce07ea7e998301146dc70ee",
+    "customeriq/data.py": "29a6ef49cd29c8f4baaa703df725ca0b93e058627d63ddd08fbac8a4f3c45295",
+    "customeriq/models.py": "b0ef35c0240ca7cc7c83a51d265fbe3ee6a1e35bf11c8d9f69ce14efc4e43f6d",
+    "customeriq/report.py": "4ba357fef3c59a1c97b31fae0bbae3574b7620393d63a46cd5bfe99a460a2f18",
+    "customeriq/workflow.py": "61a98ccb3c09ea5e06aeb7cf728db821e92eb4acc76c3cb64afd51c1e4146c01",
+    "requirements.lock": "857bf265d1e9f2c3d0a0ed136fe2fc1af7560cab74db3f96d0bd6f0433e70374"
+  },
+  "baseline": "Logistic regression on train-scaled log1p(recency_days).",
+  "candidate": "Logistic regression on train-scaled log1p RFM and tenure, never-purchased flag, and frozen K-means segment.",
+  "artifacts": {
+    "customers.csv": "d77725c2e4646c6046861c158530627949ff9396755f0756b4f9a047f0cfca23",
+    "dataset.json": "f65e3fd86ad2363c472830008a3f6aee55964caf9eb07d2925ac77e66171d626",
+    "holdout_scores.csv": "c8b7e63c86e3e5455d66da46094bae0489e229f3c7bbf73c2c6f484a4165bad8",
+    "index.html": "ed24201d2791a9cc87e7a485f88b140129707de795db5dee63549a9965c8d183",
+    "metrics.json": "c84cf035753c87c126daa68b7e39feafee621714f118f6ade746252dff4174fa",
+    "outreach_ranking.csv": "8452ac05891daf602e670fc86237eacb9fd3b641577a8e00537cf47443c066c0",
+    "segment_profiles.csv": "a5c3db57905b16c6f2d04d6531f0499f704834a766c7e4e77bb9ec82687526cc",
+    "transactions.csv": "159f787d51ae56059bad7e1e4a2df18552ccf23183b2c3a36eb74a9201ba77fb"
+  },
+  "observed_results": {
+    "holdout": {
+      "all": {
+        "recency_baseline": {
+          "customers": 3827,
+          "churners": 2163,
+          "prevalence": 0.5651946694538803,
+          "average_precision": 0.9154110990247855,
+          "contact_budget": 383,
+          "churners_in_budget": 381,
+          "precision_at_budget": 0.9947780678851175,
+          "lift_at_budget": 1.7600627211263729
+        },
+        "behavioral_logistic": {
+          "customers": 3827,
+          "churners": 2163,
+          "prevalence": 0.5651946694538803,
+          "average_precision": 0.9198961746815923,
+          "contact_budget": 383,
+          "churners_in_budget": 378,
+          "precision_at_budget": 0.9869451697127938,
+          "lift_at_budget": 1.7462039595427008
+        }
+      },
+      "returning": {
+        "recency_baseline": {
+          "customers": 2986,
+          "churners": 1846,
+          "prevalence": 0.6182183523107837,
+          "average_precision": 0.9424853009677081,
+          "contact_budget": 299,
+          "churners_in_budget": 299,
+          "precision_at_budget": 1.0,
+          "lift_at_budget": 1.617551462621885
+        },
+        "behavioral_logistic": {
+          "customers": 2986,
+          "churners": 1846,
+          "prevalence": 0.6182183523107837,
+          "average_precision": 0.9428882990617564,
+          "contact_budget": 299,
+          "churners_in_budget": 296,
+          "precision_at_budget": 0.9899665551839465,
+          "lift_at_budget": 1.6013218492845418
+        }
+      },
+      "new": {
+        "recency_baseline": {
+          "customers": 841,
+          "churners": 317,
+          "prevalence": 0.3769322235434007,
+          "average_precision": 0.6246018457283984,
+          "contact_budget": 85,
+          "churners_in_budget": 66,
+          "precision_at_budget": 0.7764705882352941,
+          "lift_at_budget": 2.059974021154203
+        },
+        "behavioral_logistic": {
+          "customers": 841,
+          "churners": 317,
+          "prevalence": 0.3769322235434007,
+          "average_precision": 0.6583215871002562,
+          "contact_budget": 85,
+          "churners_in_budget": 68,
+          "precision_at_budget": 0.8,
+          "lift_at_budget": 2.122397476340694
+        }
+      }
+    },
+    "segment_stability": {
+      "training_customers": 2986,
+      "pairs": [
+        {
+          "seed_a": 11,
+          "seed_b": 23,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 11,
+          "seed_b": 37,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 11,
+          "seed_b": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 11,
+          "seed_b": 71,
+          "ari": 0.9990495891838552
+        },
+        {
+          "seed_a": 23,
+          "seed_b": 37,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 23,
+          "seed_b": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 23,
+          "seed_b": 71,
+          "ari": 0.9990495891838552
+        },
+        {
+          "seed_a": 37,
+          "seed_b": 51,
+          "ari": 1.0
+        },
+        {
+          "seed_a": 37,
+          "seed_b": 71,
+          "ari": 0.9990495891838552
+        },
+        {
+          "seed_a": 51,
+          "seed_b": 71,
+          "ari": 0.9990495891838552
+        }
+      ],
+      "mean_ari": 0.9996198356735422,
+      "min_ari": 0.9990495891838552
+    },
+    "segment_profiles": [
+      {
+        "segment": "Segment 1",
+        "customers": 755,
+        "median_recency_days": 5.510659722222222,
+        "median_orders_90d": 5.0,
+        "median_spend_90d_usd": 312.66,
+        "never_purchased_pct": 0.0,
+        "test_customers": 909,
+        "test_churners": 129
+      },
+      {
+        "segment": "Segment 2",
+        "customers": 238,
+        "median_recency_days": 19.953020833333333,
+        "median_orders_90d": 0.0,
+        "median_spend_90d_usd": 0.0,
+        "never_purchased_pct": 100.0,
+        "test_customers": 262,
+        "test_churners": 127
+      },
+      {
+        "segment": "Segment 3",
+        "customers": 1000,
+        "median_recency_days": 32.16174189814815,
+        "median_orders_90d": 2.0,
+        "median_spend_90d_usd": 116.83500000000001,
+        "never_purchased_pct": 0.0,
+        "test_customers": 1154,
+        "test_churners": 499
+      },
+      {
+        "segment": "Segment 4",
+        "customers": 993,
+        "median_recency_days": 154.66856481481483,
+        "median_orders_90d": 0.0,
+        "median_spend_90d_usd": 0.0,
+        "never_purchased_pct": 51.25881168177241,
+        "test_customers": 1502,
+        "test_churners": 1408
+      }
+    ],
+    "training": {
+      "snapshot_rows": {
+        "2024-06-01T00:00:00+00:00": 1178,
+        "2024-09-01T00:00:00+00:00": 2072,
+        "2024-12-01T00:00:00+00:00": 2986
+      },
+      "rows": 6236,
+      "unique_customers": 2986,
+      "churn_rows": 3022
+    },
+    "outreach": {
+      "customers": 4705,
+      "contact_budget": 471,
+      "budget_percent": 10,
+      "ranking_model": "behavioral_logistic",
+      "selected_by_segment": {
+        "Segment 4": 471
+      }
+    }
+  }
+}
